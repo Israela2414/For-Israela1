@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cary's Dreams</title>
+
+<link href="https://fonts.googleapis.com/css?family=Cormorant+Garamond:400,600|Tulpen+One&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --book-width: 380px;
+  --book-height: 520px;
+  --paper-color: #fdfaf3;
+  --transition-speed: 1.25s;
+  --spine-color: #2b1c12;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle, #2a2a2a, #000);
+  overflow: hidden;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('https://www.transparenttextures.com/patterns/dark-wood.png');
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.scene {
+  width: var(--book-width);
+  height: var(--book-height);
+  perspective: 2200px;
+  position: relative;
+}
+
+.book {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.book-shadow {
+  position: absolute;
+  width: 110%;
+  height: 30px;
+  bottom: -40px;
+  left: -5%;
+  background: rgba(0,0,0,0.5);
+  filter: blur(20px);
+  border-radius: 50%;
+}
+
+.back-cover {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #2b1c12;
+  border-radius: 0 6px 6px 0;
+  z-index: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: rgba(255,255,255,0.4);
+  font-family: 'Tulpen One', sans-serif;
+  font-size: 2.5rem;
+  box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+}
+
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-origin: left;
+  transform-style: preserve-3d;
+  transition: transform var(--transition-speed) cubic-bezier(0.2, 0.85, 0.25, 1);
+  cursor: pointer;
+}
+
+.front, .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: var(--paper-color);
+  backface-visibility: hidden;
+  border-radius: 0 6px 6px 0;
+  box-shadow: inset 3px 0 10px rgba(0,0,0,0.1);
+  overflow: hidden; /* Contains the scrollable area */
+}
+
+/* Scrollable Content Wrapper */
+.content-wrapper {
+  padding: 40px;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #d1c7b7 transparent;
+}
+
+/* Custom Scrollbar for Chrome/Safari */
+.content-wrapper::-webkit-scrollbar {
+  width: 4px;
+}
+.content-wrapper::-webkit-scrollbar-thumb {
+  background: #d1c7b7;
+  border-radius: 10px;
+}
+
+.back {
+  transform: rotateY(180deg);
+  background: #f4efe6;
+  box-shadow: inset -3px 0 10px rgba(0,0,0,0.1);
+}
+
+.cover-front {
+  background: #3a2a1e url('https://s3-us-west-2.amazonaws.com/s.cdpn.io/193203/1111.jpg') center/cover;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.cover-front h1 {
+  font-family: 'Tulpen One', sans-serif;
+  font-size: 4.5rem;
+  margin: 0;
+  text-shadow: 2px 4px 15px rgba(0,0,0,0.8);
+}
+
+p {
+  font-size: 1.3rem;
+  line-height: 1.7;
+  color: #2c2c2c;
+  margin: 0 0 1.2rem 0;
+  white-space: pre-line; /* Keeps line breaks from your text */
+}
+
+.page-num {
+  position: absolute;
+  bottom: 15px;
+  font-size: 0.8rem;
+  color: #aaa;
+  z-index: 10;
+  background: var(--paper-color);
+  padding: 0 5px;
+}
+.front .page-num { right: 25px; }
+.back .page-num { left: 25px; }
+
+.page.flipped {
+  transform: rotateY(-180deg);
+}
+
+/* Visual stack effect */
+.page:not(.flipped) {
+  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+@media (max-width: 480px) {
+  .scene {
+    width: 320px;
+    height: 480px;
+  }
+  p { font-size: 1.15rem; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+  <div class="book-shadow"></div>
+  <div class="book">
+    <div class="back-cover">The End</div>
+
+    <!-- PAGE 1: COVER -->
+    <div class="page" style="z-index: 7;">
+      <div class="front cover-front">
+        <h1>For You</h1>
+      </div>
+      <div class="back"></div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page" style="z-index: 6;">
+      <div class="front">
+        <div class="content-wrapper">
+          <p>I want you to know, 
+          That every version of me has loved you, 
+          The uncertain version, 
+          The broken version, 
+          The hopeful version, 
+          All of them carried your name in their heart,
+          You were never an after thought,
+          You were always the reason I kept trying, 
+          You are my peace and my fire at the same time,</p>
+        </div>
+        <div class="page-num">1</div>
+      </div>
+      <div class="back">
+        <div class="page-num">2</div>
+      </div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="page" style="z-index: 5;">
+      <div class="front">
+        <div class="content-wrapper">
+          <p>Its hard to wait, 
+          For something that may never happen, 
+          But its harder to walk away, 
+          When your heart knows its everything you want, 
+          Some things are worth the risk of waiting, a little longer..</p>
+        </div>
+        <div class="page-num">3</div>
+      </div>
+      <div class="back">
+        <div class="page-num">4</div>
+      </div>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div class="page" style="z-index: 4;">
+      <div class="front">
+        <div class="content-wrapper">
+          <p>I'm a leaver who never really left, 
+          I walked away but kept looking back, 
+          Not chasing, just watching from the distance, 
+          Giving you space but holding onto hope, 
+          I won't make you choose, 
+          I won't make you stay, 
+          But I'll be here quiet and steady, 
+          Like I'll always was, 
+          Not out of weakness, 
+          Out of knowing, That some people are worth to wait.</p>
+        </div>
+        <div class="page-num">5</div>
+      </div>
+      <div class="back">
+        <div class="page-num">6</div>
+      </div>
+    </div>
+
+    <!-- PAGE 5 -->
+    <div class="page" style="z-index: 3;">
+      <div class="front">
+        <div class="content-wrapper">
+          <p>So I'm saving you a seat in my future, 
+          Just incase you decide to stay, 
+          Not because I expect you to, 
+          But because I hope you will, 
+          The journey ahead is unknown, 
+          And I don't know where life will take me, 
+          But if you choose to walk beside me, 
+          There will be always be a place for you.</p>
+        </div>
+        <div class="page-num">7</div>
+      </div>
+      <div class="back">
+        <div class="page-num">8</div>
+      </div>
+    </div>
+
+    <!-- PAGE 6 -->
+    <div class="page" style="z-index: 2;">
+      <div class="front">
+        <div class="content-wrapper">
+          <p>Someday when the pages of my life come to an end, 
+          I know you will be one of its most beautiful chapters, 
+          Not just because of the good moments, 
+          But because of everything we shared together along the way, 
+          You gave meaning to parts of my story,  
+          And no matter how the story ends,
+          Your chapter will always be my favorite.</p>
+        </div>
+        <div class="page-num">9</div>
+      </div>
+      <div class="back">
+        <div class="page-num">10</div>
+      </div>
+    </div>
+
+    <!-- PAGE 7: FINAL -->
+    <div class="page" style="z-index: 1;">
+      <div class="front">
+        <div class="content-wrapper" style="text-align: center; justify-content: center; display: flex; align-items: center;">
+          <p><i>And this is where the story pauses...<br><br>Some chapters aren’t meant to close completely.</i></p>
+        </div>
+        <div class="page-num">11</div>
+      </div>
+      <div class="back cover-front" style="background: #2b1c12;">
+        <h1 style="font-size: 2.5rem;">The End</h1>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const pages = document.querySelectorAll(".page");
+
+pages.forEach((page, i) => {
+  page.addEventListener("click", function (e) {
+    // Prevent flip if user is trying to scroll the content
+    if (e.target.closest('.content-wrapper') && window.getSelection().toString().length > 0) return;
+
+    if (!this.classList.contains("flipped")) {
+      this.classList.add("flipped");
+      setTimeout(() => {
+        this.style.zIndex = i;
+      }, 600);
+    } else {
+      this.classList.remove("flipped");
+      setTimeout(() => {
+        this.style.zIndex = pages.length - i;
+      }, 600);
+    }
+  });
+});
+</script>
+
+</body>
+</html>
